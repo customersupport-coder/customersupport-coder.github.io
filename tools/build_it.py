@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the Italian twins of the main pages.
 
-    python3 tools/build_it.py           write it/index.html, it/brands.html, it/road-to-hyrox.html
+    python3 tools/build_it.py           write it/index.html, it/brands.html
     python3 tools/build_it.py --check   exit 1 if the files on disk are out of date
 
 Why: the English pages switch language in the browser, so search engines only
@@ -9,7 +9,7 @@ ever read the English text. This script writes a static Italian copy of each
 page under /it/ that opens in Italian for everyone.
 
 The English pages are the only source. Never edit anything under /it/ by hand:
-edit index.html, brands.html or road-to-hyrox.html, then run this script and
+edit index.html or brands.html, then run this script and
 commit the result. No dependencies beyond the Python standard library.
 """
 import html
@@ -22,7 +22,7 @@ from html.parser import HTMLParser
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://lacenapoli.com"
 MONTHS_IT = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"]
-TWINS = ("brands.html", "road-to-hyrox.html")  # pages that exist under /it/ besides the home page
+TWINS = ("brands.html",)  # pages that exist under /it/ besides the home page
 
 PAGES = {
     "index.html": {
@@ -39,13 +39,6 @@ PAGES = {
         "title": "Collaborazioni con i brand | LACE",
         "description": "Lavora con LACE, il network di running di Napoli, Caserta, Milano e Salerno. Shoe test, serate di lancio, weekend di gara e shooting con una community di oltre 3.000 runner.",
         "og_description": "Shoe test, serate di lancio, weekend di gara e shooting con una community di running di oltre 3.000 persone in quattro città italiane.",
-    },
-    "road-to-hyrox.html": {
-        "out": "it/road-to-hyrox.html",
-        "url": SITE + "/it/road-to-hyrox.html",
-        "title": "Road to HYROX Milano | LACE",
-        "description": "Dodici settimane di preparazione HYROX con coach, organizzate da LACE a Napoli. Il blocco per Milano è in corso. Entra in lista d'attesa per il prossimo.",
-        "og_description": "Gli 8 km li corri già. Ora corrili con la slitta in mezzo. Blocchi di preparazione gara con coach a Napoli.",
     },
 }
 
