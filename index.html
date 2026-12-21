@@ -57,7 +57,10 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
+<script>/* hide the holiday banner before first paint if it was closed or its date has passed, so nothing jumps */
+(function(){try{var h=document.documentElement;if(localStorage.getItem("lace_ann_dismissed_2027_01_back")||Date.now()>Date.UTC(2027,0,6,19,0))h.classList.add("no-ann")}catch(e){}})();</script>
 <style>
 :root{
   --night:#0d1017;
@@ -89,7 +92,7 @@ a{color:inherit;text-decoration:none}
 .announce-x:hover{opacity:1}
 
 /* ---------- NAV ---------- */
-nav{position:fixed;top:var(--ann-h,0px);left:0;right:0;z-index:100;background:rgba(13,16,23,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:top .2s ease}
+nav{position:fixed;top:var(--nav-top,var(--ann-h,0px));left:0;right:0;z-index:100;background:rgba(13,16,23,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:top .2s ease}
 .nav-in{max-width:1240px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .logo{font-weight:900;font-stretch:125%;font-size:22px;letter-spacing:.06em}
 .logo span{color:var(--azzurro)}
@@ -122,7 +125,6 @@ nav{position:fixed;top:var(--ann-h,0px);left:0;right:0;z-index:100;background:rg
   .nav-links.open{display:flex}
   .nav-links a{padding:15px 24px;font-size:14px;border-top:1px solid var(--line)}
 }
-@media(max-width:400px){.btn-sm{padding:9px 12px;font-size:10px}}
 
 /* ---------- HERO ---------- */
 header{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;padding-top:calc(64px + var(--ann-h,0px));transition:padding-top .2s ease}
@@ -419,7 +421,7 @@ blockquote em{font-style:normal;color:var(--azzurro)}
 footer{border-top:1px solid var(--line);padding:56px 0 40px}
 .foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:48px}
 .foot-links{display:flex;gap:40px;flex-wrap:wrap}
-.foot-col h4{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--azzurro);margin-bottom:16px}
+.foot-col h3{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--azzurro);margin-bottom:16px}
 .foot-col a{display:block;font-size:15px;opacity:.75;padding:10px 0;transition:opacity .2s}
 .foot-col a:hover{opacity:1}
 .foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;opacity:.62;border-top:1px solid var(--line);padding-top:28px}
@@ -459,6 +461,54 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
   .hero-sub{margin-bottom:26px;font-size:17px}
 }
 :focus-visible{outline:2px solid var(--azzurro);outline-offset:3px}
+
+/* ---------- holiday banner: fixed height so the page never jumps, slides away once you scroll ---------- */
+:root{--ann-h:41px}
+html.no-ann{--ann-h:0px}
+html.no-ann .announce-bar{display:none}
+html.ann-up{--nav-top:0px}
+.announce-bar{transition:transform .2s ease}
+html.ann-up .announce-bar{transform:translateY(-100%)}
+.announce-in{height:40px;padding:0 52px 0 16px;white-space:nowrap;overflow:hidden}
+.announce-in>span{overflow:hidden;text-overflow:ellipsis}
+.announce-x{width:44px;height:40px;right:4px;padding:0}
+.ann-short{display:none}
+@media(max-width:760px){.ann-long{display:none}.ann-short{display:inline}.announce-in{font-size:11px;letter-spacing:.03em;justify-content:flex-start}}
+.sched-psa a{color:var(--azzurro);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;display:inline-block;padding:10px 0;margin:-6px 0}
+
+/* ---------- community: the free tier plus how a first run works ---------- */
+.community-grid{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:56px;align-items:start}
+.how-tag{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#1774ab;margin-bottom:8px}
+.how-steps{list-style:none;counter-reset:how}
+.how-steps li{counter-increment:how;display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:20px 0;border-top:1px solid var(--line-dark)}
+.how-steps li:last-child{border-bottom:1px solid var(--line-dark)}
+.how-steps li::before{content:"0" counter(how);grid-row:1/3;font-family:var(--mono);font-size:14px;font-weight:600;color:#1774ab;padding-top:3px}
+.how-steps b{font-weight:900;font-stretch:112%;text-transform:uppercase;font-size:18px;line-height:1.2}
+.how-steps span{font-size:15px;line-height:1.55;opacity:.75}
+@media(max-width:960px){.community-grid{grid-template-columns:1fr;gap:40px}}
+
+/* ---------- phone polish: readable small text, thumb-sized links, shorter page ---------- */
+.tm-card .exp-link{display:inline-flex;align-items:center;min-height:44px;margin-bottom:-10px}
+.tier a.tier-note{display:flex!important;align-items:center;min-height:44px;margin-top:6px!important}
+.lang select{min-height:40px}
+@media(max-width:640px){
+  .btn-sm{font-size:11px}
+  .sched-city{font-size:12px}
+  .crowd-strip figcaption,.tm-role,.foot-col h3{font-size:12px}
+  /* team: swipe sideways instead of four full-height cards */
+  .team-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:32px -24px 0;padding:0 24px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .team-grid::-webkit-scrollbar{display:none}
+  .tm-card{flex:0 0 84%;scroll-snap-align:start}
+  .team-swipe{display:block}
+  /* footer: two columns instead of one long list */
+  .foot-grid{gap:28px;margin-bottom:32px}
+  .foot-links{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px;width:100%}
+  .foot-col:nth-child(3){grid-column:1/-1}
+  .foot-col a{padding:9px 0;font-size:14px;overflow-wrap:anywhere}
+  .foot-bottom{flex-direction:column;gap:8px;padding-bottom:96px}
+}
+@media(max-width:400px){.btn-sm{font-size:11px;padding:9px 11px}}
+.team-swipe{display:none;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-top:28px}
 </style>
 <!-- EVENTS:START -->
 <script type="application/ld+json">
@@ -507,8 +557,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 </head>
 <body>
 
-<div class="announce-bar" id="announce-bar" data-until="2027-01-06T20:00">
-  <div class="announce-in"><span data-i18n-html="ann_text">Holiday break. First run back: <b>Wednesday 6 January, 20:00</b> in Vomero. See you there.</span><button class="announce-x" id="announce-x" aria-label="Close">×</button></div>
+<div class="announce-bar" id="announce-bar" role="region" aria-label="Holiday notice">
+  <div class="announce-in"><span class="ann-long" data-i18n-html="ann_text">Happy holidays from LACE · First run back <b>Wednesday 6 January, 20:00</b> · Vomero</span><span class="ann-short" data-i18n-html="ann_short">Happy holidays · Back <b>Wed 6 Jan, 20:00</b></span><button class="announce-x" id="announce-x" aria-label="Close">×</button></div>
 </div>
 
 <nav>
@@ -606,7 +656,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
         <a href="https://www.instagram.com/lacenapoli" target="_blank" rel="noopener" class="btn btn-sm" data-i18n="sched_btn">Follow on Instagram</a>
       </div>
     </div>
-    <div class="sched-psa" id="psa-break" data-for="row-back" data-i18n="psa_break">Holiday break: no runs until Wednesday 6 January. That's our first day back.</div>
+    <div class="sched-psa" id="psa-break" data-for="row-back" data-i18n-html="psa_break">Happy holidays from all of us at LACE. No runs until Wednesday 6 January, our first day back. <a href="/lace-first-run-back.ics" download>Add it to your calendar</a></div>
     <div class="sched-row rsvp" id="row-back" data-start="2027-01-06T20:00" data-luma="https://luma.com/user/lacenapoli">
       <div class="sched-day" data-i18n="d_wed">Wed</div>
       <div><div class="sched-title" data-i18n="s_back_title">First run back</div><div class="sched-date">6 Jan</div></div>
@@ -709,6 +759,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
         <h2 data-i18n-html="mem_h2">Free to run.<br>Hard to leave.</h2>
       </div>
     </div>
+    <div class="community-grid">
     <div class="tiers tiers-one">
       <div class="tier">
         <div class="tier-name" data-i18n="t1_name">Community</div>
@@ -723,6 +774,17 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
         <a href="https://chat.whatsapp.com/L5UGTYFE6Db3BjlqvpoNIA?s=cl&amp;p=i&amp;mlu=4&amp;amv=0" target="_blank" rel="noopener" class="tier-note" style="margin-top:14px;display:block" data-i18n="t1_wa">Join the WhatsApp chat →</a>
       </div>
     </div>
+    <div class="how">
+      <div class="how-tag" data-i18n="how_tag">Your first run</div>
+      <ol class="how-steps">
+        <li><b data-i18n="how1_t">RSVP on Luma</b><span data-i18n="how1_p">Tap RSVP on the run you want. It's free and helps us plan the pace groups.</span></li>
+        <li><b data-i18n="how2_t">Arrive 10 minutes early</b><span data-i18n="how2_p">Look for the LACE crew at the meeting point. Most people come alone the first time.</span></li>
+        <li><b data-i18n="how3_t">Run your pace</b><span data-i18n="how3_p">Groups for every level, with LACE pacers at the front and the back.</span></li>
+        <li><b data-i18n="how4_t">Stay for aperitivo</b><span data-i18n="how4_p">Every run ends with a drink together. That's where the friendships start.</span></li>
+      </ol>
+    </div>
+    </div>
+
     <p class="membership-foot" data-i18n="mem_foot">No fees, no sign-up, no membership. Anyone can train with us for free every week in Napoli, Caserta, Milano and Salerno. RSVP on Luma so we can plan the groups, then just show up.</p>
   </div>
 </section>
@@ -737,7 +799,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
         <p data-i18n="mani_p2">Fast or slow, day or night. Anyone can show up on a Wednesday and run for free. That door stays open. What we protect is the inside: the crew, the experiences, the standard.</p>
         <p data-i18n="mani_p3">LACE is not a trend. It's a movement.</p>
       </div>
-      <div class="photo"><img src="img/scarlatti-steps.jpg" loading="lazy" decoding="async" alt="LACE runners on the Scarlatti steps after a night run in Vomero, Napoli" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+      <div class="photo"><img src="img/scarlatti-steps.jpg" width="1050" height="1400" loading="lazy" decoding="async" alt="LACE runners on the Scarlatti steps after a night run in Vomero, Napoli" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
     </div>
   </div>
 </section>
@@ -752,9 +814,10 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
     </div>
     <blockquote style="max-width:860px" data-i18n-html="f_quote">"We didn't start LACE to be a run club. We started it so that anyone in this city could find their people at <em>20:00 on a Wednesday</em> — and never let go of them."</blockquote>
     <div class="founder-sig">— <b>Jamal Allen</b> · <span data-i18n="f_role">Founder — LACE Napoli, LACE Milano &amp; the LACE Network</span></div>
+    <div class="team-swipe" data-i18n="team_swipe" aria-hidden="true">Swipe to meet the team →</div>
     <div class="team-grid">
       <div class="tm-card">
-        <div class="tm-photo" data-initials="JA"><img src="img/team-jamal.jpg" alt="Jamal Allen" loading="lazy" onerror="this.remove()"></div>
+        <div class="tm-photo" data-initials="JA"><img src="img/team-jamal.jpg" alt="Jamal Allen" width="640" height="800" loading="lazy" onerror="this.remove()"></div>
         <div class="tm-body">
           <div class="tm-name">Jamal Allen</div>
           <div class="tm-role" data-i18n="tm1_role">Founder — LACE Network</div>
@@ -799,14 +862,14 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
       <a href="#top" class="logo">LACE<span>.</span></a>
       <div class="foot-links">
         <div class="foot-col">
-          <h4 data-i18n="ft_cities">Cities</h4>
+          <h3 data-i18n="ft_cities">Cities</h3>
           <a href="/napoli.html">Napoli</a>
           <a href="/caserta.html">Caserta</a>
           <a href="#membership">Milano</a>
           <a href="#" class="cs-link" data-city="Salerno">Salerno</a>
         </div>
         <div class="foot-col">
-          <h4 data-i18n="ft_club">Club</h4>
+          <h3 data-i18n="ft_club">Club</h3>
           <a href="#team" data-i18n="ft_team">Team</a>
           <a href="#membership" data-i18n="nav_membership">Community</a>
           <a href="#about" data-i18n="nav_about">About</a>
@@ -814,7 +877,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
           <a href="#private" data-i18n="ft_private">Private runs</a>
         </div>
         <div class="foot-col">
-          <h4 data-i18n="ft_contact">Contact</h4>
+          <h3 data-i18n="ft_contact">Contact</h3>
           <a href="https://www.instagram.com/lacenapoli" target="_blank" rel="noopener">Instagram</a>
           <a href="https://wa.me/393459309942" target="_blank" rel="noopener">WhatsApp +39 345 930 9942</a>
           <a href="https://chat.whatsapp.com/L5UGTYFE6Db3BjlqvpoNIA?s=cl&amp;p=i&amp;mlu=4&amp;amv=0" target="_blank" rel="noopener">WhatsApp community</a>
@@ -823,7 +886,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
           <a href="mailto:customersupport@lacenapoli.com">customersupport@lacenapoli.com</a>
         </div>
         <div class="foot-col">
-          <h4 data-i18n="ft_legal">Legal</h4>
+          <h3 data-i18n="ft_legal">Legal</h3>
           <a href="/contact.html" data-i18n="ft_contactpage">Contact &amp; about</a>
           <a href="/privacy.html" data-i18n="ft_privacy">Privacy policy</a>
           <a href="/terms.html" data-i18n="ft_terms">Terms &amp; refunds</a>
@@ -871,7 +934,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 /* ---------- TRANSLATIONS ---------- */
 const I18N = {
 en: {
-  ann_text:"Holiday break. First run back: <b>Wednesday 6 January, 20:00</b> in Vomero. See you there.", psa_break:"Holiday break: no runs until Wednesday 6 January. That's our first day back.", s_back_title:"First run back",
+  ann_text:"Happy holidays from LACE · First run back <b>Wednesday 6 January, 20:00</b> · Vomero", ann_short:"Happy holidays · Back <b>Wed 6 Jan, 20:00</b>", psa_break:'Happy holidays from all of us at LACE. No runs until Wednesday 6 January, our first day back. <a href="/lace-first-run-back.ics" download>Add it to your calendar</a>', team_swipe:"Swipe to meet the team →", how_tag:"Your first run", how1_t:"RSVP on Luma", how1_p:"Tap RSVP on the run you want. It's free and helps us plan the pace groups.", how2_t:"Arrive 10 minutes early", how2_p:"Look for the LACE crew at the meeting point. Most people come alone the first time.", how3_t:"Run your pace", how3_p:"Groups for every level, with LACE pacers at the front and the back.", how4_t:"Stay for aperitivo", how4_p:"Every run ends with a drink together. That's where the friendships start.", s_back_title:"First run back",
   nav_runs:"Weekly Runs", nav_membership:"Community", nav_exp:"HYROX", nav_about:"About", nav_apply:"Join the chat", sk_k:"Next run", sk_rsvp:"RSVP", sk_join:"WhatsApp",
   hero_eyebrow:"Napoli · Caserta · Milano · Salerno",
   hero_h1:'When we run,<br>we move <em>the city.</em>',
@@ -954,7 +1017,7 @@ en: {
   p_note:"Past client work. All trademarks belong to their owners. A name here means we produced an activation with that brand, not an ongoing endorsement."
 },
 it: {
-  ann_text:"Pausa per le feste. Si riparte <b>mercoledì 6 gennaio, ore 20:00</b> al Vomero. Ci vediamo lì.", psa_break:"Pausa per le feste: niente corse fino a mercoledì 6 gennaio, il nostro primo giorno di ritorno.", s_back_title:"Si riparte",
+  ann_text:"Buone feste da LACE · Si riparte <b>mercoledì 6 gennaio, ore 20:00</b> · Vomero", ann_short:"Buone feste · Si riparte <b>mer 6 gen, 20:00</b>", psa_break:'Buone feste da tutta la crew LACE. Niente corse fino a mercoledì 6 gennaio, il nostro primo giorno di ritorno. <a href="/lace-first-run-back.ics" download>Aggiungilo al calendario</a>', team_swipe:"Scorri per conoscere il team →", how_tag:"La tua prima corsa", how1_t:"RSVP su Luma", how1_p:"Tocca RSVP sulla corsa che vuoi fare. È gratis e ci aiuta a organizzare i gruppi di ritmo.", how2_t:"Arriva 10 minuti prima", how2_p:"Cerca la crew LACE al punto di ritrovo. La maggior parte delle persone arriva da sola la prima volta.", how3_t:"Corri al tuo ritmo", how3_p:"Gruppi per ogni livello, con pacer LACE in testa e in coda.", how4_t:"Resta per l'aperitivo", how4_p:"Ogni corsa finisce con un drink insieme. È lì che nascono le amicizie.", s_back_title:"Si riparte",
   sk_k:"Prossima corsa", sk_rsvp:"Iscriviti", sk_join:"WhatsApp", nav_runs:"Corse settimanali", nav_membership:"Community", nav_exp:"HYROX", nav_about:"Chi siamo", nav_apply:"Entra nella chat",
   hero_eyebrow:"Napoli · Caserta · Milano · Salerno",
   hero_h1:'Quando corriamo,<br>muoviamo <em>la città.</em>',
@@ -1219,28 +1282,16 @@ renderSchedDates();
   setLang(currentLang);
 })();
 
-/* ---------- ANNOUNCEMENT BAR: holiday break notice (hides itself after data-until), dismissible, pushes nav/header down by its real height ---------- */
+/* ---------- ANNOUNCEMENT BAR: holiday notice. The head script hides it once closed or after 6 Jan;
+   here it slides up out of the way once the visitor scrolls, and the close button remembers the choice ---------- */
 (function(){
-  const bar=document.getElementById("announce-bar");
-  const closeBtn=document.getElementById("announce-x");
+  const bar=document.getElementById("announce-bar"), closeBtn=document.getElementById("announce-x");
   if(!bar||!closeBtn) return;
-  const KEY="lace_ann_dismissed_2027_01_back"; // dated key so a future banner isn't hidden by this one's dismissal
-  function setOffset(px){ document.documentElement.style.setProperty("--ann-h", px+"px"); }
-  function measure(){ if(bar.style.display!=="none") setOffset(bar.offsetHeight); }
-  let dismissed=false;
-  try{dismissed=!!localStorage.getItem(KEY);}catch(e){}
-  const until=parseInstant(bar.getAttribute("data-until"));
-  if(until && new Date()>until) dismissed=true;
-  if(dismissed){
-    bar.style.display="none";
-    setOffset(0);
-  } else {
-    measure();
-    window.addEventListener("resize", measure);
-  }
+  const root=document.documentElement, KEY="lace_ann_dismissed_2027_01_back";
+  function onScroll(){ root.classList.toggle("ann-up", window.scrollY>40); }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
   closeBtn.addEventListener("click",()=>{
-    bar.style.display="none";
-    setOffset(0);
+    root.classList.add("no-ann");
     try{localStorage.setItem(KEY,"1");}catch(e){}
   });
 })();
@@ -1274,7 +1325,8 @@ function renderSticky(){
   const hh=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
   const meta=document.getElementById("clock-meta"), when=document.getElementById("sticky-when"), short=document.getElementById("sticky-rsvp-when");
   if(when && meta) when.textContent=meta.textContent;
-  if(short) short.textContent=" · "+DAYS[currentLang][d.getDay()]+" "+hh;
+  const far=((e?e.at:nextWednesday().at)-new Date())>6*864e5;
+  if(short) short.textContent=" · "+(far ? d.getDate()+" "+MONTHS[currentLang][d.getMonth()] : DAYS[currentLang][d.getDay()]+" "+hh);
   if(e && e.url){ btn.href=e.url; btn.target="_blank"; btn.rel="noopener"; }
   else { btn.href=LUMA_ALL; btn.target="_blank"; btn.rel="noopener"; }
 }

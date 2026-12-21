@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//LACE//lacenapoli.com//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:lace-first-run-back-20270106@lacenapoli.com
+DTSTAMP:20261221T120000Z
+DTSTART:20270106T190000Z
+DTEND:20270106T203000Z
+SUMMARY:LACE · First run back
+LOCATION:Villa Floridiana gates\, Via Domenico Cimarosa 156\, Vomero\, Napoli
+DESCRIPTION:Free group run with LACE. Arrive 10 minutes early. RSVP: https://luma.com/user/lacenapoli
+URL:https://lacenapoli.com/#runs
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:LACE run tonight at 20:00
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
