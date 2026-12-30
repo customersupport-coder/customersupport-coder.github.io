@@ -22,6 +22,7 @@ from html.parser import HTMLParser
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://lacenapoli.com"
 MONTHS_IT = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"]
+WHERE_IT = {"Villa Floridiana gates": "Cancelli della Villa Floridiana"}  # same as in sync_schedule.py
 TWINS = ("brands.html",)  # pages that exist under /it/ besides the home page
 
 PAGES = {
@@ -29,9 +30,9 @@ PAGES = {
         "out": "it/index.html",
         "url": SITE + "/it/",
         "title": "LACE — Running club a Napoli, Caserta, Milano e Salerno",
-        "description": "LACE è un network di running nato nelle strade di Napoli. Corse settimanali gratuite a Napoli, Caserta, Milano e Salerno. Membership Laced In limitata a 100 posti, aperta a Napoli, Caserta e Milano.",
-        "og_description": "Un network di running nato nelle strade di Napoli. Oltre 3.000 runner in quattro città. Le corse settimanali sono gratuite e aperte a tutti. Laced In è limitata a 100 posti, aperta a Napoli, Caserta e Milano.",
-        "twitter_description": "Corse settimanali gratuite a Napoli, Caserta, Milano e Salerno. Laced In limitata a 100 posti, aperta a Napoli, Caserta e Milano.",
+        "description": "LACE è un network di running nato nelle strade di Napoli. Corse settimanali gratuite a Napoli, Caserta, Milano e Salerno. Tutti i livelli, basta presentarsi.",
+        "og_description": "Un network di running nato nelle strade di Napoli. Oltre 3.000 runner in quattro città. Le corse settimanali sono gratuite e aperte a tutti.",
+        "twitter_description": "Corse settimanali gratuite a Napoli, Caserta, Milano e Salerno. Basta presentarsi.",
     },
     "brands.html": {
         "out": "it/brands.html",
@@ -306,6 +307,9 @@ def build():
         if name == "index.html":
             strings = read_it_strings(src)
             src, missing, n = swap_static_text(src, strings)
+            for en, it in WHERE_IT.items():   # visible meeting points and event data, not the I18N table
+                src = src.replace('<div class="sched-city">' + en, '<div class="sched-city">' + it)
+                src = src.replace('"name": "' + en, '"name": "' + it).replace('"streetAddress": "' + en, '"streetAddress": "' + it)
             notes.append("%s: %d Italian strings read, %d text blocks swapped" % (name, len(strings), n))
             if missing:
                 notes.append("%s: WARNING no Italian string for: %s" % (name, ", ".join(missing)))
